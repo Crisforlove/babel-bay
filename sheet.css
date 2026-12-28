@@ -1,0 +1,41 @@
+/* 题目内容：网页阅读（.doc）和 A4 打印（.page）共用同一套样式 */
+.doc, .page { --rule: #bccbdc; --tint: #EAF1F9; --mark: #C93400; color: #012033; text-align: left; }
+.doc { font-size: 1.0625rem; line-height: 1.7; }
+:where(.doc, .page) :where(p, h1, h2) { margin: 0; }
+.doc > * + *, .in > * + * { margin-top: .85em; }
+.gl { vertical-align: middle; width: auto; mix-blend-mode: multiply; } .fig { display: block; margin-inline: auto; } .box { border: 1px solid #7d93a3; border-radius: 4px; padding: .5em .9em; } .bl { display: inline-block; min-width: 4.2em; border-bottom: 1px solid #7d93a3; line-height: 1.3; padding: 0 .3em; } .bl i { font-style: normal; font-weight: 700; margin-right: .4em; } .ln { border-bottom: 1px solid #7d93a3; height: 2em; } .free { margin-top: .5em; } .pick.tall { flex-direction: column; } .body.next { margin-top: 6mm; }
+.f, td.l { font-family: Andika, Deva, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; } .f, td.f { font-weight: 700; } td.f { font-family: Andika, Deva, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+[lang=ja] .f, [lang=ja] td.f, [lang=ja] td.l { font-family: "Hiragino Sans", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif; }
+.small { font-size: .88em; color: #3F586B; }
+.tw { overflow-x: auto; }
+.doc table, .page table { border-collapse: collapse; width: 100%; border-top: 2px solid #012033; border-bottom: 1px solid #012033; }
+.doc td, .doc th, .page td, .page th { padding: .34em .7em .34em 0; text-align: left; vertical-align: middle; border-top: 1px solid var(--rule); line-height: 1.45; } .doc tr:first-child > *, .page tr:first-child > * { border-top: 0; }
+.doc th, .page th { font-weight: 700; font-size: .9em; }
+td.n { width: 2.4em; color: #3F586B; font-variant-numeric: tabular-nums; }
+.doc .dense td, .page .dense td { padding-top: .1em; padding-bottom: .1em; line-height: 1.38; }
+.doc td.gap, .page td.gap { background: var(--tint); min-width: 5em; padding-left: .6em; font-family: inherit; }
+td.gap i, .items i, .pick i { font-style: normal; font-weight: 700; margin-right: .5em; }
+.doc em, .page em { font-style: normal; font-weight: 700; color: var(--mark); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; align-items: start; }
+.doc .q, .page .q { margin-top: 1.25em; }
+.ask { display: flex; gap: .6em; align-items: baseline; font-weight: 700; } .ask b { flex: none; min-width: 1.3em; } .ask span { flex: 1; } .ask span span { flex: none; } .ask small { font-weight: 400; font-size: .86em; white-space: nowrap; color: #3F586B; }
+.items { display: grid; gap: .55em 1.6em; margin-top: .6em; } .c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: 1fr 1fr 1fr; }
+.items div { display: flex; align-items: baseline; } .items i { flex: none; } .items div > span { flex: none; max-width: 62%; margin-right: .7em; } .items u { flex: 1; text-decoration: none; border-bottom: 1px solid #7d93a3; min-height: 1.6em; min-width: 3.4em; }
+.pick { display: flex; flex-wrap: wrap; gap: .4em 1.6em; margin-top: .6em; } .pick div { display: flex; align-items: center; } .pick s { width: 1.05em; height: 1.05em; border: 1.3px solid #012033; margin-right: .5em; } .pick .ok { background: var(--mark); border-color: var(--mark); box-shadow: inset 0 0 0 2px #fff; }
+.doc .grid, .page .grid { margin-top: .6em; table-layout: fixed; } .doc .grid th, .doc .grid td, .page .grid th, .page .grid td { text-align: center; border-left: 1px solid var(--rule); padding: .3em 0; } .grid tr > :first-child { border-left: 0 !important; } .grid td { height: 2em; }
+.side { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.6em; align-items: center; }
+.map { width: 100%; } .map path { stroke-width: 4; fill: none; } .map text { font: 700 14px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; fill: #012033; } .map .k { font-size: 11.5px; }
+.list p + p { margin-top: .4em; padding-left: 1em; text-indent: -.7em; } .list p + p::before { content: "·"; font-weight: 900; margin-right: .4em; }
+.why { background: #FFF8DD; padding: 1em 1.2em; } .doc .why h2, .page .why h2 { font-size: 1.05em; color: var(--mark); } .why p { margin-top: .4em; } .why .f { white-space: nowrap; }
+@media (max-width: 640px) { .doc .cols, .doc .side, .doc .c2, .doc .c3 { grid-template-columns: 1fr; } }
+
+.page { width: 210mm; height: 297mm; padding: 12mm 17mm 10mm; background: #fff; font-size: var(--fs, 12pt); line-height: 1.6; display: flex; flex-direction: column; overflow: hidden; break-after: page; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .page:last-child { break-after: auto; }
+.page > header, .page > footer { display: flex; justify-content: space-between; font-size: 9.5pt; line-height: 1.5; color: #3F586B; } .page > footer { font-size: 8.5pt; padding-top: 3mm; gap: 6mm; } .page > footer span:last-child { white-space: nowrap; }
+.who u { display: inline-block; width: 28mm; border-bottom: 1px solid #7d93a3; text-decoration: none; margin-right: 3mm; }
+.ttl { display: flex; align-items: baseline; gap: 4mm; margin: 6mm 0 5mm; } .ttl strong { font: 900 30pt/1 PuHui, sans-serif; color: #1259AF; } .page .ttl h1 { font-size: 22pt; line-height: 1.25; font-weight: 900; flex: 1; } .ttl span { font-size: 10.5pt; white-space: nowrap; }
+.body { flex: 1; min-height: 0; } .in { display: flow-root; }
+.refs ol { padding-left: 2em; margin-bottom: 0; } .refs li { margin-top: .7em; } .refs li > * { display: block; } .refs a { font-size: .82em; color: #1259AF; overflow-wrap: anywhere; }
+.page { font-family: PuHui, "PingFang SC", "Microsoft YaHei", sans-serif; } .page > header b { color: #1259AF; } .page > footer { align-items: flex-end; } .page > footer .lg { height: 6.5mm; width: auto; display: block; }
+.pic { flex: 1; min-height: 0; display: flex; justify-content: center; color: #3F586B; } .pic img { width: 100%; height: 100%; object-fit: contain; object-position: top; } .scan { padding: 10mm 10mm 8mm; } .scan .ttl { margin: 3mm 0 2mm; } .page.scan .ttl h1 { font-size: 16pt; } .scan .ttl strong { font-size: 21pt; }
+.cover { background: #1259AF; color: #fff; justify-content: space-between; padding: 18mm; } .cover > .lg { height: 13mm; align-self: flex-start; } .page.cover h1 { font-size: 44pt; line-height: 1.2; font-weight: 900; } .cover .ln { font-size: 13pt; margin-top: 14mm; } .cover u { display: inline-block; width: 46mm; border-bottom: 1px solid #fff; margin-right: 6mm; } .cover .tot { font-size: 13pt; font-weight: 700; color: #FFE371; margin-bottom: 4mm; } .cover ol { list-style: none; margin: 0; padding: 0; font-size: 12.5pt; line-height: 1.95; } .cover li { display: flex; gap: 4mm; } .cover li b { width: 8mm; } .cover li span { flex: 1; }
+.scan > header + .pic { margin-top: 4mm; }
